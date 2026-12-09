@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: venturepulse
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/venturepulse
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Initialize schema and demo seed
+        working-directory: backend
+        run: |
+          python - <<'EOF'
+          import asyncio, logging
+          logging.disable(logging.INFO)
+          from app.db.init_db import init_db, seed_demo_data
+
+          async def main():
+              await init_db()
+              await seed_demo_data()
+
+          asyncio.run(main())
+          EOF
+
+      - name: Run tests
+        working-directory: backend
+        run: python -m pytest -q -p no:cacheprovider
