@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="VenturePulse AI Autonomous Intelligence & Business Analytics Platform" name="description"/>
+  <title>VenturePulse AI — Autonomous Intelligence & Business Research Engine</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono, Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+
+  <!-- Tailwind CSS Engine with Readability Enhancements -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+            body: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="/src/index.css"/>
+</head>
+
+<body class="h-full bg-slate-50 font-sans text-slate-800 antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- ======================================================== -->
+  <!-- SIDEBAR DOCK (Width 320px for Zero-Truncation Breathing)  -->
+  <!-- ======================================================== -->
+  <aside class="fixed left-0 top-0 h-screen w-80 bg-white border-r border-slate-200/80 shadow-[0_1px_4px_rgba(0,0,0,0.02)] z-50 flex flex-col justify-between p-6 overflow-y-auto">
+    <div class="flex flex-col gap-8">
+      
+      <!-- Brand Header -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('control-center')">
+        <div class="w-10 h-10 rounded-2xl bg-indigo-600 flex items-center justify-center shrink-0 shadow-md shadow-indigo-100">
+          <span class="material-symbols-outlined text-white text-[24px]">bolt</span>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5">
+            <span class="text-base font-extrabold text-slate-900 tracking-tight">VenturePulse</span>
+            <span class="text-base font-extrabold text-indigo-600">AI</span>
+          </div>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold uppercase tracking-wider w-fit mt-0.5 border border-indigo-100">
+            Autonomous Engine
+          </span>
+        </div>
+      </div>
+
+      <!-- Autonomous Engine Navigation -->
+      <div class="flex flex-col gap-3">
+        <span class="px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          Autonomous Engine
+        </span>
+        <nav class="flex flex-col gap-1.5" id="sidebar-nav">
+          <!-- Control Center -->
+          <a class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all text-sm font-semibold bg-slate-100 text-slate-900 shadow-sm"
+             data-view="control-center" href="#control-center">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px] text-indigo-600">grid_view</span>
+              <span>Control Center</span>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          </a>
+
+          <!-- Business Impact Investigator -->
+          <a class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all text-sm font-medium"
+             data-view="business-impact-investigator" href="#business-impact-investigator">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px] text-slate-400">query_stats</span>
+              <span>Business Impact Investigator</span>
+            </div>
+          </a>
+
+          <!-- Agent Approvals -->
+          <a class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all text-sm font-medium"
+             data-view="agent-approvals" href="#agent-approvals">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px] text-slate-400">verified_user</span>
+              <span>Agent Approvals</span>
+            </div>
+            <span id="sidebar-approvals-count" class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-100">
+              4 Pending
+            </span>
+          </a>
+
+          <!-- Observability & Data Health -->
+          <a class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all text-sm font-medium"
+             data-view="observability" href="#observability">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px] text-slate-400">monitoring</span>
+              <span>Observability &amp; Data Health</span>
+            </div>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Monitored Workspaces -->
+      <div class="flex flex-col gap-3">
+        <span class="px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          Monitored Workspaces
+        </span>
+        <nav class="flex flex-col gap-1.5" id="workspaces-list-nav">
+          <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-slate-50 text-slate-900 font-semibold text-sm transition-all border border-slate-200/60 cursor-pointer">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+            <span class="truncate">NovaByte Technologies</span>
+          </a>
+          <a class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all text-sm font-medium cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+            <span class="truncate">OmniMatrix Ventures</span>
+          </a>
+          <a class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all text-sm font-medium cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+            <span class="truncate">HyperFlow Labs</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Bottom Telemetry & User Card -->
+    <div class="flex flex-col gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+      <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
+        <span class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Scheduler Live
+        </span>
+        <span class="font-mono text-indigo-600 font-bold bg-white px-2 py-0.5 rounded-md border border-slate-200" id="sidebar-countdown">00:09s</span>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-slate-500">
+        <span>Timezone</span>
+        <span class="text-slate-800 font-semibold">Asia/Kolkata (IST)</span>
+      </div>
+
+      <div class="flex items-center gap-3 pt-3 border-t border-slate-200/80">
+        <div class="w-9 h-9 rounded-full bg-slate-900 flex items-center justify-center shrink-0 text-white font-bold text-xs">
+          AS
+        </div>
+        <div class="flex flex-col min-w-0 flex-1 leading-snug">
+          <span class="text-xs font-bold text-slate-900 truncate">Autonomous SuperAdmin</span>
+          <span class="text-[11px] text-slate-500 truncate font-mono">admin@venturepulse.ai</span>
+        </div>
+        <span class="material-symbols-outlined text-slate-400 text-[18px]">unfold_more</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================== -->
+  <!-- MAIN WORKSPACE CONTAINER (Offset pl-80 for Width 320px)  -->
+  <!-- ======================================================== -->
+  <div class="pl-80 flex flex-col min-h-screen">
+
+    <!-- Top Sticky Header Bar -->
+    <header class="fixed top-0 left-80 right-0 h-16 bg-white/90 backdrop-blur-xl border-b border-slate-200/80 z-40 px-8 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <!-- Workspace Dropdown Pill -->
+        <div class="flex items-center gap-2 px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200/70 rounded-full transition-colors border border-slate-200/80">
+          <span class="material-symbols-outlined text-indigo-600 text-[18px]">hub</span>
+          <select id="header-workspace-select" class="bg-transparent border-none text-slate-900 text-xs font-bold outline-none cursor-pointer pr-2">
+            <option value="default">NovaByte Technologies • Series A ($4.8M ARR)</option>
+            <option value="omnimatrix">OmniMatrix Ventures / Q3 Growth • 14 Startups</option>
+            <option value="hyperflow">HyperFlow Labs • Seed ($3.2M)</option>
+          </select>
+        </div>
+
+        <div class="hidden xl:flex items-center gap-2 px-3 py-1 bg-emerald-50 rounded-full border border-emerald-200 text-xs font-semibold text-emerald-800">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Celery 8/8 • Redis Up</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <!-- Live Clock -->
+        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold font-mono border border-slate-200/60">
+          <span class="material-symbols-outlined text-[16px] text-slate-500">schedule</span>
+          <span id="live-ist-clock">14:32:08 IST</span>
+        </div>
+
+        <!-- Notifications -->
+        <button id="header-notif-btn" class="relative p-2 rounded-full hover:bg-slate-100 text-slate-600 transition-colors" type="button" title="View Notifications">
+          <span class="material-symbols-outlined text-[22px]">notifications</span>
+          <span id="header-notif-count" class="absolute top-1 right-1 w-4 h-4 bg-rose-500 text-white rounded-full flex items-center justify-center text-[10px] font-bold">3</span>
+        </button>
+
+        <!-- Trigger Workflow Primary CTA -->
+        <button id="global-trigger-btn" class="flex items-center gap-2 px-5 py-2 rounded-full bg-slate-900 text-white text-xs font-bold hover:bg-indigo-600 transition-all active:scale-[0.98] shadow-sm" type="button">
+          <span class="material-symbols-outlined text-[18px]">bolt</span>
+          <span>Trigger Workflow</span>
+        </button>
+
+        <div class="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center text-white text-xs font-bold">
+          <span class="material-symbols-outlined text-white text-[18px]">person</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Viewport Router Container -->
+    <main class="w-full pt-24 pb-16 px-8 lg:px-12 flex-1 relative min-h-screen max-w-[1700px]">
+
+      <!-- ======================================================== -->
+      <!-- VIEW 1: CONTROL CENTER (Section 17.1)                   -->
+      <!-- ======================================================== -->
+      <section id="view-control-center" class="view-panel flex flex-col w-full relative">
+        <!-- Ambient Luminous Mesh -->
+        <div class="ambient-glow-1 pointer-events-none absolute -top-12 -left-16 w-96 h-96 bg-indigo-100/40 rounded-full blur-3xl -z-10"></div>
+        <div class="ambient-glow-2 pointer-events-none absolute top-48 right-12 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl -z-10"></div>
+
+        <!-- Header Strip -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-3.5 flex-wrap">
+              <h1 class="text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight">
+                Autonomous AI Control Center
+              </h1>
+              <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-200">
+                <span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+                Orchestrator v4.12 Live
+              </span>
+            </div>
+            <p class="text-sm text-slate-600 max-w-3xl leading-relaxed">
+              Continuous intelligence orchestration, scheduled triggers, and proactive anomaly triage across portfolio entities.
+            </p>
+          </div>
+
+          <!-- Controls -->
+          <div class="flex items-center gap-3 flex-wrap">
+            <div class="flex items-center gap-2.5 px-4 py-2 rounded-full bg-white shadow-sm border border-slate-200 text-xs font-semibold text-slate-700">
+              <span class="material-symbols-outlined text-[18px] text-indigo-600">timer</span>
+              <span class="text-slate-500 font-normal">Scheduler:</span>
+              <span>IST (+05:30)</span>
+              <span class="text-slate-300">•</span>
+              <span class="font-mono text-indigo-600 font-bold" id="kpi-countdown">00:09s</span>
+            </div>
+            <button id="btn-refresh-state" class="flex items-center gap-2 px-4 py-2 rounded-full bg-white text-slate-700 font-semibold text-xs border border-slate-200 shadow-sm hover:bg-slate-50 transition-all active:scale-[0.98]" type="button">
+              <span class="material-symbols-outlined text-[18px]">sync</span>
+              <span>Refresh State</span>
+            </button>
+            <button onclick="navigateTo('agent-approvals')" class="flex items-center gap-2 px-5 py-2 rounded-full bg-slate-900 text-white font-bold text-xs shadow-sm hover:bg-indigo-600 transition-all active:scale-[0.98]" type="button">
+              <span class="material-symbols-outlined text-[18px]">verified_user</span>
+              <span>Review Approvals</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5 Bento Metric Cards (Generous Padding & Zero-Overlap Responsive Design) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mb-10">
+          
+          <!-- Card 1: Active Engines -->
+          <div class="card-elevated p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Active Engines</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">100% OK</span>
+            </div>
+            <div class="flex items-baseline justify-between my-3">
+              <div>
+                <div class="text-3xl font-extrabold text-slate-900 tabular-nums">5<span class="text-slate-400 text-xl font-normal"> / 5</span></div>
+                <span class="text-xs text-slate-500 font-medium">All runners nominal</span>
+              </div>
+              <div class="w-10 h-10 shrink-0">
+                <svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+                  <path class="text-slate-100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="4"></path>
+                  <path class="text-indigo-600" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="100, 100" stroke-linecap="round" stroke-width="4"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+              <span>Worker Pool: 8/8</span>
+              <span class="text-indigo-600 font-semibold">Celery Beat</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Executions History -->
+          <div class="card-elevated p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Executions</span>
+              <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-bold">100% Success</span>
+            </div>
+            <div class="my-3">
+              <div class="text-3xl font-extrabold text-slate-900 tabular-nums" id="stat-total-executions">19</div>
+              <span class="text-xs text-slate-500 font-medium">0 Failures recorded</span>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+              <span>State: Idempotent</span>
+              <span class="text-indigo-600 font-semibold">Transactional</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Awaiting Review -->
+          <div class="card-elevated p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Awaiting Review</span>
+              <span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold">3 Critical</span>
+            </div>
+            <div class="my-3">
+              <div class="text-3xl font-extrabold text-slate-900 tabular-nums" id="stat-awaiting-findings">7</div>
+              <span class="text-xs text-slate-500 font-medium">Actionable triage points</span>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+              <span>Avg triage SLA</span>
+              <span class="text-slate-800 font-bold">14m 20s</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Data Feed Health -->
+          <div class="card-elevated p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Data Feed Health</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            </div>
+            <div class="my-3">
+              <div class="text-3xl font-extrabold text-slate-900 tabular-nums">100%</div>
+              <span class="text-xs text-slate-500 font-medium">Validated schemas</span>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+              <span>Ledger: QuickBooks</span>
+              <span class="text-emerald-700 font-semibold">Fresh</span>
+            </div>
+          </div>
+
+          <!-- Card 5: 24h Compute Spend -->
+          <div class="card-elevated p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Compute Spend</span>
+              <span class="text-xs text-slate-500 font-semibold">Cap $150</span>
+            </div>
+            <div class="my-3">
+              <div class="text-3xl font-extrabold text-slate-900 tabular-nums" id="stat-spend">$0.00</div>
+              <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-2">
+                <div class="h-full bg-indigo-600 rounded-full" style="width: 14%"></div>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+              <span>Fallback: <strong class="text-slate-800">Deterministic</strong></span>
+              <span>Tokens: <strong class="text-slate-800">0</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Column Bento Layout (Left: Workflows 7 cols, Right: Critical Anomalies 5 cols) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+          
+          <!-- Left Column (7 Cols) -->
+          <div class="xl:col-span-7 flex flex-col gap-6">
+            
+            <!-- Workflows Header Box -->
+            <div class="card-elevated p-6 flex flex-col gap-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h2 class="text-lg font-bold text-slate-900">Live Autonomous Workflows</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">Scheduled background engines with persistent transactional state</p>
+                </div>
+                
+                <div class="relative w-full sm:w-64">
+                  <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+                  <input id="workflow-search-input" class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 text-slate-800 text-xs font-medium outline-none placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 border border-slate-200 transition-all" placeholder="Search workflow name..." type="text"/>
+                </div>
+              </div>
+
+              <!-- Filter Pills -->
+              <div class="flex items-center gap-2 overflow-x-auto pb-1" id="filter-chip-container">
+                <button class="filter-chip px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold transition-all shadow-sm" data-filter="all" type="button">
+                  All Workflows (5)
+                </button>
+                <button class="filter-chip px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200/70 text-xs font-semibold transition-all" data-filter="financial" type="button">
+                  Financial
+                </button>
+                <button class="filter-chip px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200/70 text-xs font-semibold transition-all" data-filter="operational" type="button">
+                  Operations
+                </button>
+                <button class="filter-chip px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200/70 text-xs font-semibold transition-all" data-filter="market" type="button">
+                  Market Intel
+                </button>
+                <button class="filter-chip px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200/70 text-xs font-semibold transition-all" data-filter="cross" type="button">
+                  Investigator
+                </button>
+              </div>
+            </div>
+
+            <!-- Workflow Cards Stream -->
+            <div class="flex flex-col gap-3.5" id="workflows-card-stream">
+              <!-- Dynamically populated from API -->
+            </div>
+
+            <!-- Queue Velocity Histogram Module -->
+            <div class="card-elevated p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-indigo-600 text-[22px]">stacked_bar_chart</span>
+                  <span class="text-sm font-bold text-slate-900">24-Hour Queue Velocity &amp; Latency Distribution</span>
+                </div>
+                <span class="text-xs font-mono font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">P95: 16ms</span>
+              </div>
+              
+              <!-- SVG Histogram -->
+              <div class="w-full h-28 pt-2">
+                <svg class="w-full h-full text-indigo-600" fill="none" preserveaspectratio="none" viewbox="0 0 600 80">
+                  <rect fill="#e2e8f0" height="45" opacity="0.7" rx="3" width="16" x="10" y="35"></rect>
+                  <rect fill="#e2e8f0" height="52" opacity="0.7" rx="3" width="16" x="35" y="28"></rect>
+                  <rect fill="#e2e8f0" height="38" opacity="0.7" rx="3" width="16" x="60" y="42"></rect>
+                  <rect fill="#c7d2fe" height="60" rx="3" width="16" x="85" y="20"></rect>
+                  <rect fill="#c7d2fe" height="65" rx="3" width="16" x="110" y="15"></rect>
+                  <rect fill="#c7d2fe" height="55" rx="3" width="16" x="135" y="25"></rect>
+                  <rect fill="#e2e8f0" height="48" opacity="0.7" rx="3" width="16" x="160" y="32"></rect>
+                  <rect fill="#c7d2fe" height="62" rx="3" width="16" x="185" y="18"></rect>
+                  <rect fill="#4f46e5" height="72" rx="3" width="16" x="210" y="8"></rect>
+                  <rect fill="#4f46e5" height="68" rx="3" width="16" x="235" y="12"></rect>
+                  <rect fill="#c7d2fe" height="58" rx="3" width="16" x="260" y="22"></rect>
+                  <rect fill="#e2e8f0" height="50" opacity="0.7" rx="3" width="16" x="285" y="30"></rect>
+                  <rect fill="#c7d2fe" height="56" rx="3" width="16" x="310" y="24"></rect>
+                  <rect fill="#c7d2fe" height="61" rx="3" width="16" x="335" y="19"></rect>
+                  <rect fill="#4f46e5" height="66" rx="3" width="16" x="360" y="14"></rect>
+                  <rect fill="#c7d2fe" height="52" rx="3" width="16" x="385" y="28"></rect>
+                  <rect fill="#e2e8f0" height="44" opacity="0.7" rx="3" width="16" x="410" y="36"></rect>
+                  <rect fill="#c7d2fe" height="60" rx="3" width="16" x="435" y="20"></rect>
+                  <rect fill="#4f46e5" height="70" rx="3" width="16" x="460" y="10"></rect>
+                  <rect fill="#4f46e5" height="65" rx="3" width="16" x="485" y="15"></rect>
+                  <rect fill="#c7d2fe" height="54" rx="3" width="16" x="510" y="26"></rect>
+                  <rect fill="#e2e8f0" height="46" opacity="0.7" rx="3" width="16" x="535" y="34"></rect>
+                  <rect fill="#c7d2fe" height="58" rx="3" width="16" x="560" y="22"></rect>
+                  <path class="wave-line-anim" d="M 18 40 Q 120 18, 218 10 T 368 18 T 492 12 T 568 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+                </svg>
+              </div>
+              <div class="flex items-center justify-between text-slate-400 text-xs font-semibold pt-1 border-t border-slate-100">
+                <span>00:00 (T-24h)</span>
+                <span>06:00 (Peak Ingestion)</span>
+                <span>12:00</span>
+                <span>18:00</span>
+                <span class="text-slate-900 font-bold">Now (IST)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column (5 Cols): Critical Anomaly Triage Feed -->
+          <div class="xl:col-span-5 flex flex-col gap-6">
+            
+            <div class="card-elevated p-6 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center border border-rose-100">
+                  <span class="material-symbols-outlined text-[22px]">warning</span>
+                </div>
+                <div>
+                  <h2 class="text-base font-bold text-slate-900">Critical Anomaly Triage</h2>
+                  <span class="text-xs text-slate-500 font-medium">Real-time alerts awaiting partner review</span>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 font-bold text-xs border border-rose-200">
+                3 Unresolved
+              </span>
+            </div>
+
+            <!-- Anomaly 1 -->
+            <div class="card-elevated p-6 flex flex-col gap-4 border-l-4 border-l-rose-500">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold border border-rose-200">
+                  <span class="material-symbols-outlined text-[14px]">trending_down</span>
+                  FinOps Critical
+                </span>
+                <span class="text-xs text-slate-400 font-medium">Detected recently</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <span class="text-base font-bold text-slate-900">NovaByte Technologies (Series A)</span>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Net Burn surged <span class="font-bold text-rose-600">+65.5% MoM</span> to $240,000. Runway collapsed to <span class="font-bold text-rose-600">4.67 months</span> (&lt; 6.0 mo policy covenant limit).
+                </p>
+              </div>
+              <div class="flex items-center gap-2 p-3 rounded-xl bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200/80">
+                <span class="material-symbols-outlined text-indigo-600 text-[18px]">verified</span>
+                <span>Evidence: <strong>QuickBooks API + Validated Ledger</strong> (p &lt; 0.001)</span>
+              </div>
+              <div class="flex items-center gap-3 pt-1">
+                <button onclick="navigateTo('business-impact-investigator')" class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 text-white text-xs font-bold hover:bg-indigo-600 transition-all active:scale-[0.98] shadow-sm" type="button">
+                  <span class="material-symbols-outlined text-[16px]">troubleshoot</span>
+                  <span>Investigate</span>
+                </button>
+                <button onclick="navigateTo('business-impact-investigator')" class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition-all active:scale-[0.98]" type="button">
+                  <span class="material-symbols-outlined text-[16px]">model_training</span>
+                  <span>Run What-If</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Anomaly 2 -->
+            <div class="card-elevated p-6 flex flex-col gap-4 border-l-4 border-l-amber-500">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
+                  <span class="material-symbols-outlined text-[14px] text-amber-600">priority_high</span>
+                  Operations Bottleneck
+                </span>
+                <span class="text-xs text-slate-400 font-medium">Detected recently</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <span class="text-base font-bold text-slate-900">Onboarding Completion Deficit</span>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Onboarding completion dropped from <span class="font-bold text-slate-900">82.0% down to 61.0%</span> (-25.6%). Support backlog swelled to 89 tickets with 7.8hr median latency.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-xs font-semibold text-slate-500">Confidence: 94.2%</span>
+                <button onclick="navigateTo('business-impact-investigator')" class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-all" type="button">
+                  <span class="material-symbols-outlined text-[16px]">filter_center_focus</span>
+                  <span>Open Funnel Trace</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Anomaly 3 -->
+            <div class="card-elevated p-6 flex flex-col gap-4 border-l-4 border-l-indigo-500">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-200">
+                  <span class="material-symbols-outlined text-[14px]">radar</span>
+                  Competitor Intelligence
+                </span>
+                <span class="text-xs text-slate-400 font-medium">Market Feed</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <span class="text-base font-bold text-slate-900">Hyperscalers Slash AI Inference Pricing 25%</span>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Cloud providers announced price cuts on foundation inference APIs. Margin impact recalibrated with -4% gross margin sensitivity.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-xs font-bold text-indigo-700">Relevance: 88%</span>
+                <a href="https://techfinance.example.com/ai-inference-price-war-2026" target="_blank" class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-all">
+                  <span class="material-symbols-outlined text-[16px]">visibility</span>
+                  <span>View Source</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Guardrails Active Banner -->
+            <div class="p-5 rounded-2xl bg-slate-100 border border-slate-200/80 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-white shadow-sm flex items-center justify-center text-indigo-600">
+                  <span class="material-symbols-outlined text-[20px]">security</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="text-xs font-bold text-slate-900">Agent Guardrails Active</span>
+                  <span class="text-xs text-slate-500">Max spend $50/day • Zero-Trust write isolation</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-slate-400 hover:text-slate-600 cursor-pointer text-[20px]">tune</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- VIEW 2: BUSINESS IMPACT INVESTIGATOR (Section 17.6)     -->
+      <!-- ======================================================== -->
+      <section id="view-business-impact-investigator" class="view-panel hidden flex-col w-full relative">
+        <div class="ambient-glow-1 pointer-events-none absolute -top-16 left-1/4 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl -z-10"></div>
+        <div class="ambient-glow-2 pointer-events-none absolute top-72 right-12 w-96 h-96 bg-indigo-100/40 rounded-full blur-3xl -z-10"></div>
+
+        <!-- Case Header & Compound Anomaly Warning -->
+        <div class="flex flex-col gap-5 mb-8">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white shadow-sm border border-slate-200 text-xs font-bold text-slate-900">
+                <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                CASE: INV-2026-0982
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-200">
+                <span class="material-symbols-outlined text-[16px]">psychology</span>
+                Triaged by AI Orchestrator
+              </span>
+              <span class="inline-flex items-center px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 text-xs font-mono font-semibold">
+                corr_8f7b2c019a
+              </span>
+            </div>
+            
+            <div class="flex items-center gap-3">
+              <button onclick="triggerExecutiveMemo()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white text-slate-800 text-xs font-bold border border-slate-200 shadow-sm hover:bg-slate-50 transition-all active:scale-[0.98]" type="button">
+                <span class="material-symbols-outlined text-[18px] text-slate-500">description</span>
+                <span>Generate Executive Memo</span>
+              </button>
+              <button onclick="recalculateSimulation()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-sm hover:bg-indigo-600 transition-all active:scale-[0.98]" type="button">
+                <span class="material-symbols-outlined text-[18px]">sync</span>
+                <span>Rerun Simulation Engine</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Company Meta Card with Anomaly Banner -->
+          <div class="card-elevated p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="flex items-start gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-indigo-600 p-0.5 flex items-center justify-center shrink-0 shadow-md shadow-indigo-100">
+                <span class="material-symbols-outlined text-white text-[28px]">electric_bolt</span>
+              </div>
+              <div class="flex flex-col">
+                <div class="flex items-center gap-3">
+                  <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">NovaByte Technologies</h1>
+                  <span class="px-3 py-0.5 rounded-full bg-slate-100 text-slate-800 text-xs font-bold border border-slate-200">Series A</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 mt-2 text-slate-600 text-xs font-medium">
+                  <span>B2B AI Cloud Infrastructure</span>
+                  <span class="text-slate-300">•</span>
+                  <span>MRR: $152.0k ($1.82M ARR)</span>
+                  <span class="text-slate-300">•</span>
+                  <span>Cash Balance: $1,120,000</span>
+                  <span class="text-slate-300">•</span>
+                  <span class="text-rose-600 font-bold">Covenant Threshold: 6.0 Mo Runway</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 bg-rose-50 p-4 px-5 rounded-2xl border border-rose-200">
+              <div class="w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center shrink-0 text-rose-600">
+                <span class="material-symbols-outlined text-[22px]">warning</span>
+              </div>
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-extrabold text-rose-900 uppercase tracking-wide">Dual Compound Anomaly Flagged</span>
+                  <span class="px-2 py-0.5 rounded-full bg-rose-200 text-rose-900 text-[10px] font-bold">Critical</span>
+                </div>
+                <span class="text-xs text-rose-700 font-semibold mt-0.5">
+                  Runway Compression (-59.7%) concurrent with Onboarding Conversion Drop (-25.6%)
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Column Canvas -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+
+          <!-- COLUMN 1: Validated Evidence (Deterministic Facts) -->
+          <div class="lg:col-span-4 flex flex-col gap-5">
+            <div class="flex items-center justify-between px-1">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-slate-900"></span>
+                <h2 class="text-base font-extrabold text-slate-900">Validated Evidence</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">Deterministic</span>
+              </div>
+              <span class="material-symbols-outlined text-slate-400 text-[20px]">verified</span>
+            </div>
+
+            <!-- Metric 1: Monthly Net Burn -->
+            <div class="card-elevated p-6 flex flex-col gap-4">
+              <div class="flex items-start justify-between">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Metric 01 • Liquidity</span>
+                  <h3 class="text-sm font-semibold text-slate-700 mt-0.5">Monthly Net Burn Rate</h3>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold border border-rose-200">
+                  <span class="material-symbols-outlined text-[14px]">trending_up</span>
+                  +65.5% MoM
+                </span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-3xl font-extrabold text-slate-900 tabular-nums">$240,000</span>
+                <span class="text-xs text-slate-500 font-medium">+$95.0k vs prev period</span>
+              </div>
+              <div class="w-full h-14 relative">
+                <svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 280 56">
+                  <path d="M 0,42 Q 70,38 140,32 T 210,24 L 280,6 L 280,56 L 0,56 Z" fill="rgba(244, 63, 94, 0.1)"></path>
+                  <path d="M 0,42 Q 70,38 140,32 T 210,24 L 280,6" fill="none" stroke="#e11d48" stroke-linecap="round" stroke-width="2.5"></path>
+                  <circle cx="280" cy="6" fill="#e11d48" r="4"></circle>
+                </svg>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3 flex items-center justify-between text-xs font-medium border border-slate-200/60">
+                <span class="text-slate-600">Operating Expenses</span>
+                <span class="text-rose-700 font-bold">$351,000 (+35.5%)</span>
+              </div>
+            </div>
+
+            <!-- Metric 2: Effective Cash Runway -->
+            <div class="card-elevated p-6 flex flex-col gap-4">
+              <div class="flex items-start justify-between">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Metric 02 • Solvency</span>
+                  <h3 class="text-sm font-semibold text-slate-700 mt-0.5">Effective Cash Runway</h3>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
+                  <span class="material-symbols-outlined text-[14px]">error</span>
+                  Covenant Breach
+                </span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <div class="flex items-baseline gap-2">
+                  <span class="text-3xl font-extrabold text-rose-600 tabular-nums">4.67</span>
+                  <span class="text-base font-bold text-slate-900">Months</span>
+                </div>
+                <span class="text-xs text-slate-500 font-medium">Down from 11.6m</span>
+              </div>
+              <div class="flex flex-col gap-2 mt-1">
+                <div class="relative w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="h-full rounded-full bg-gradient-to-r from-rose-500 to-amber-500" style="width: 38.9%;"></div>
+                  <div class="absolute top-0 bottom-0 w-1 bg-slate-900 z-10" style="left: 50.0%;" title="6-Month Limit"></div>
+                </div>
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+                  <span class="text-rose-600">Current: 4.67 Mo</span>
+                  <span class="text-slate-900 font-bold">Limit: 6.0 Mo</span>
+                  <span>Target: 12.0 Mo</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Metric 3: Onboarding Conversion -->
+            <div class="card-elevated p-6 flex flex-col gap-4">
+              <div class="flex items-start justify-between">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Metric 03 • Product Flow</span>
+                  <h3 class="text-sm font-semibold text-slate-700 mt-0.5">Onboarding Conversion</h3>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold border border-rose-200">
+                  -21.0% drop
+                </span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-3xl font-extrabold text-slate-900 tabular-nums">61.0%</span>
+                <span class="text-xs text-slate-500 font-medium">Baseline: 82.0%</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div class="p-3 rounded-xl bg-slate-50 flex items-center justify-between text-xs font-semibold border border-slate-200/60">
+                  <span class="text-slate-700">Account Signups</span>
+                  <span class="text-slate-900">100% (Baseline)</span>
+                </div>
+                <div class="p-3 rounded-xl bg-rose-50 flex items-center justify-between text-xs font-semibold border border-rose-200">
+                  <span class="text-rose-900 font-bold">Workspace Setup Gate</span>
+                  <span class="text-rose-700 font-bold">61.0% (-21.0%)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMN 2: Inferred Hypotheses (AI Probabilistic Reasoning) -->
+          <div class="lg:col-span-4 flex flex-col gap-5">
+            <div class="flex items-center justify-between px-1">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-indigo-600"></span>
+                <h2 class="text-base font-extrabold text-slate-900">Inferred Hypotheses</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-200">Probabilistic AI</span>
+              </div>
+              <span class="material-symbols-outlined text-indigo-600 text-[20px]">auto_awesome</span>
+            </div>
+
+            <!-- Hypothesis 1 -->
+            <div class="card-elevated p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-200">H-01</span>
+                  <span class="text-xs font-semibold text-slate-500">Channel Efficiency Drift</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 text-xs font-bold border border-purple-200">88% Confidence</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-800 leading-relaxed">
+                Customer acquisition cost surged +35.3% to $690/customer, depressing LTV/CAC down to 2.53x while churn ticked up to 3.8%.
+              </p>
+              <div class="flex flex-col gap-2 pt-2 border-t border-slate-100">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Corroborating Signals</span>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between text-xs font-semibold">
+                    <span class="text-slate-600">Blended CAC Escalation</span>
+                    <span class="text-indigo-600">$690 vs $510</span>
+                  </div>
+                  <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                    <div class="bg-indigo-600 h-full rounded-full" style="width: 84%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hypothesis 2 -->
+            <div class="card-elevated p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">H-02</span>
+                  <span class="text-xs font-semibold text-slate-500">Support Backlog Drag</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">78% Confidence</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-800 leading-relaxed">
+                Support resolution latency surged to 7.8 hours while backlog grew to 89 tickets, creating activation friction.
+              </p>
+              <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60 flex flex-col gap-1">
+                  <span class="text-xs font-semibold text-slate-500">Median Latency</span>
+                  <span class="text-lg font-bold text-rose-600">7.8 hrs</span>
+                  <span class="text-[11px] text-slate-400 font-medium">+143% spike</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60 flex flex-col gap-1">
+                  <span class="text-xs font-semibold text-slate-500">Active Backlog</span>
+                  <span class="text-lg font-bold text-rose-600">89 tickets</span>
+                  <span class="text-[11px] text-slate-400 font-medium">Throughput: 62</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Market Context -->
+            <div class="bg-amber-50/80 rounded-2xl p-5 flex items-start gap-3.5 border border-amber-200/80">
+              <div class="w-9 h-9 rounded-xl bg-amber-100 flex items-center justify-center shrink-0 text-amber-800">
+                <span class="material-symbols-outlined text-[20px]">newspaper</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-extrabold text-amber-900 uppercase tracking-wide">Market Context</span>
+                  <span class="text-[11px] text-amber-700 font-medium">TechFinance Wire</span>
+                </div>
+                <p class="text-xs text-amber-900 font-medium leading-relaxed">
+                  "Hyperscalers Cut Cloud AI Inference Pricing by 25% Amid New Architecture Rollout" — intensifying competition for independent orchestration platforms.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMN 3: Deterministic Scenario Engine (What-If v3.2) -->
+          <div class="lg:col-span-4 flex flex-col gap-5">
+            <div class="flex items-center justify-between px-1">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <h2 class="text-base font-extrabold text-slate-900">Scenario Engine</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">What-If v3.2</span>
+              </div>
+              <span class="material-symbols-outlined text-slate-400 text-[20px]">calculate</span>
+            </div>
+
+            <div class="card-elevated p-6 flex flex-col gap-5">
+              <!-- Tab Selector -->
+              <div class="flex p-1 rounded-xl bg-slate-100">
+                <button id="scenarioABtn" class="flex-1 py-2 px-3 rounded-lg bg-white shadow-sm text-xs font-bold text-slate-900 transition-all text-center" type="button">
+                  Scenario A (Conservative)
+                </button>
+                <button id="scenarioBBtn" class="flex-1 py-2 px-3 rounded-lg text-slate-600 text-xs font-semibold hover:text-slate-900 transition-all text-center" type="button">
+                  Scenario B (Growth)
+                </button>
+              </div>
+
+              <!-- Live Outcome Highlights -->
+              <div class="grid grid-cols-2 gap-3.5">
+                <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-col gap-1">
+                  <span class="text-xs font-semibold text-emerald-800">Extended Runway</span>
+                  <span class="text-2xl font-extrabold text-emerald-900 tabular-nums" id="scen-extended-runway">6.10 Mo</span>
+                  <span class="text-xs font-bold text-emerald-700" id="scen-runway-delta">+1.43 Mo Extension</span>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-1">
+                  <span class="text-xs font-semibold text-slate-600">Projected Burn</span>
+                  <span class="text-2xl font-extrabold text-slate-900 tabular-nums" id="scen-projected-burn">$192.0k</span>
+                  <span class="text-xs font-bold text-indigo-600" id="scen-burn-savings">-$48,000 / month</span>
+                </div>
+              </div>
+
+              <!-- 18-Month Runway Trajectory Chart -->
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold uppercase tracking-wider text-slate-400 text-[11px]">Cash Balance Trajectory</span>
+                  <div class="flex items-center gap-3 font-semibold text-[11px]">
+                    <span class="flex items-center gap-1 text-rose-600"><span class="w-2 h-0.5 bg-rose-600"></span>Base</span>
+                    <span class="flex items-center gap-1 text-emerald-700"><span class="w-2 h-1 bg-emerald-700"></span>Scen. A</span>
+                    <span class="flex items-center gap-1 text-indigo-600"><span class="w-2 h-0.5 bg-indigo-600"></span>Scen. B</span>
+                  </div>
+                </div>
+
+                <div class="w-full h-36 bg-slate-50 rounded-xl p-2.5 relative overflow-hidden flex items-end border border-slate-200">
+                  <svg id="simulation-svg" class="w-full h-full" preserveaspectratio="none" viewbox="0 0 320 120">
+                    <line stroke="#fca5a5" stroke-dasharray="3 3" stroke-width="1.5" x1="0" x2="320" y1="65" y2="65"></line>
+                    <text fill="#e11d48" font-family="Plus Jakarta Sans" font-size="9" font-weight="bold" x="5" y="60">6-Mo Covenant Limit</text>
+                    <line stroke="#cbd5e1" stroke-width="1" x1="0" x2="320" y1="110" y2="110"></line>
+                    <path id="curve-base" d="M 0,25 Q 45,55 95,110" fill="none" stroke="#e11d48" stroke-dasharray="4 2" stroke-width="2.5"></path>
+                    <circle id="dot-base" cx="95" cy="110" fill="#e11d48" r="3.5"></circle>
+                    <path id="curve-scenA" d="M 0,25 Q 70,50 135,110" fill="none" stroke="#15803d" stroke-linecap="round" stroke-width="3"></path>
+                    <circle id="dot-scenA" cx="135" cy="110" fill="#15803d" r="4"></circle>
+                    <path id="curve-scenB" d="M 0,25 Q 90,52 175,110" fill="none" stroke="#6366f1" stroke-linecap="round" stroke-width="2"></path>
+                    <circle id="dot-scenB" cx="175" cy="110" fill="#6366f1" r="3"></circle>
+                  </svg>
+                </div>
+                <div class="flex justify-between text-[11px] text-slate-400 font-semibold px-1">
+                  <span>Now (M0)</span>
+                  <span>M3</span>
+                  <span>M6 (Cov.)</span>
+                  <span>M9</span>
+                  <span>M12</span>
+                  <span>M18</span>
+                </div>
+              </div>
+
+              <!-- Tuning Range Sliders -->
+              <div class="flex flex-col gap-3.5 pt-2 border-t border-slate-100">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Interactive Tuning Levers</span>
+
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex justify-between text-xs font-semibold text-slate-800">
+                    <span>OpEx / Burn Reduction</span>
+                    <span class="font-bold text-indigo-600" id="sliderVal1">20% Reduction</span>
+                  </div>
+                  <input id="slider1" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600" max="50" min="0" value="20" type="range"/>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex justify-between text-xs font-semibold text-slate-800">
+                    <span>Revenue Growth Acceleration</span>
+                    <span class="font-bold text-indigo-600" id="sliderVal2">10% Expansion</span>
+                  </div>
+                  <input id="slider2" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600" max="30" min="0" value="10" type="range"/>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex justify-between text-xs font-semibold text-slate-800">
+                    <span>Onboarding Conversion Recovery</span>
+                    <span class="font-bold text-indigo-600" id="sliderVal3">+15% Lift</span>
+                  </div>
+                  <input id="slider3" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600" max="30" min="0" value="15" type="range"/>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Bottom Action Dock -->
+        <div class="sticky bottom-6 z-30 w-full max-w-5xl mx-auto">
+          <div class="card-elevated p-4 px-6 flex flex-col md:flex-row items-center justify-between gap-4 border-slate-300 shadow-xl bg-white/95 backdrop-blur-xl">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center shrink-0 text-indigo-600 border border-indigo-100">
+                <span class="material-symbols-outlined text-[22px]">smart_toy</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Orchestrator Directive</span>
+                <span class="text-sm font-bold text-slate-900">
+                  Submit Scenario A to General Partner Approval Queue (+1.43 Mo Extension)
+                </span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0">
+              <button class="px-4 py-2 rounded-full text-slate-600 hover:text-slate-900 hover:bg-slate-100 text-xs font-bold transition-colors" type="button">
+                Dismiss with Note
+              </button>
+              <button onclick="navigateTo('agent-approvals')" class="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-all" type="button">
+                View Approvals Queue
+              </button>
+              <button id="submitActionBtn" class="px-6 py-2.5 rounded-full bg-slate-900 text-white text-xs font-bold hover:bg-indigo-600 transition-all active:scale-[0.98] shadow-sm flex items-center gap-2" type="button">
+                <span>Submit Action Plan</span>
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- VIEW 3: AGENT ORCHESTRATION & APPROVALS (Section 17.7 & 17.12) -->
+      <!-- ======================================================== -->
+      <section id="view-agent-approvals" class="view-panel hidden flex-col w-full relative">
+        <div class="ambient-glow-1 pointer-events-none absolute -top-16 left-1/4 w-96 h-96 bg-indigo-100/35 rounded-full blur-3xl -z-10"></div>
+
+        <div class="flex flex-col gap-4 mb-8">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <h1 class="text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight">Agent Orchestration &amp; Approvals</h1>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-200">
+                <span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+                HITL Engine v4.2 • Secure Enclave
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white shadow-sm border border-slate-200 text-xs text-slate-700 font-semibold">
+                <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                <span>Gatekeeper: Strict HITL Active</span>
+              </div>
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white shadow-sm border border-slate-200 text-xs text-slate-700 font-semibold">
+                <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">4</span>
+                <span>Queue: 4 Pending</span>
+              </div>
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white shadow-sm border border-slate-200 text-xs text-slate-700 font-semibold">
+                <span class="material-symbols-outlined text-indigo-600 text-[16px]">sync_saved_locally</span>
+                <span>Fleet Health: 6/6 Synced</span>
+              </div>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 max-w-4xl leading-relaxed">
+            Deterministic boundary enforcement with human gatekeeping. AI models suggest interventions; execution remains strictly contingent upon authenticated cryptographic sign-off.
+          </p>
+        </div>
+
+        <!-- 3x2 Grid of 6 Specialized Agent Sandboxes (Section 17.7) -->
+        <section class="flex flex-col gap-4 mb-10">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <h2 class="text-lg font-bold text-slate-900">Autonomous Fleet Telemetry &amp; Sandboxes</h2>
+              <span class="px-3 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+                1 Running • 1 Active • 2 Idle • 1 Queued • 1 Listening
+              </span>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Zero-Trust Worker Isolation</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            
+            <!-- Agent 1: Financial Analyst -->
+            <div class="card-elevated p-6 flex flex-col justify-between">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-800">
+                      <span class="material-symbols-outlined text-[20px]">account_balance</span>
+                    </div>
+                    <div>
+                      <h3 class="text-sm font-bold text-slate-900">Financial Analyst</h3>
+                      <span class="text-xs text-slate-400 font-mono">AGT-FIN-09</span>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">Idle</span>
+                </div>
+                <div class="pt-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Approved Deterministic Tools</span>
+                  <div class="flex flex-wrap gap-1.5 mt-1.5">
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">calculate_unit_economics</span>
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">run_dcf</span>
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">simulate_burn</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 flex items-center justify-between text-xs text-slate-500 font-medium bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/60">
+                <span>Memory: 242MB</span>
+                <span>Latency: 16ms</span>
+              </div>
+            </div>
+
+            <!-- Agent 2: Operations Analyst -->
+            <div class="card-elevated p-6 flex flex-col justify-between border-t-4 border-t-indigo-600">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center border border-indigo-100">
+                      <span class="material-symbols-outlined text-[20px]">account_tree</span>
+                    </div>
+                    <div>
+                      <h3 class="text-sm font-bold text-slate-900">Operations Analyst</h3>
+                      <span class="text-xs text-slate-400 font-mono">AGT-OPS-22</span>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-bold animate-pulse">Running</span>
+                </div>
+                <div class="pt-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Active In-Flight Task</span>
+                  <p class="text-xs text-slate-800 font-semibold bg-slate-50 p-2.5 rounded-xl border border-slate-200/60 mt-1 leading-snug">
+                    Funnel bottleneck step decomposition (KYC timeout spikes)
+                  </p>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 flex items-center justify-between text-xs text-indigo-700 font-bold bg-indigo-50 px-3 py-2 rounded-xl border border-indigo-100">
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-600 animate-ping"></span>Thread #4 Active</span>
+                <span>Compute 72%</span>
+              </div>
+            </div>
+
+            <!-- Agent 3: Market Research Agent -->
+            <div class="card-elevated p-6 flex flex-col justify-between">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-800">
+                      <span class="material-symbols-outlined text-[20px]">radar</span>
+                    </div>
+                    <div>
+                      <h3 class="text-sm font-bold text-slate-900">Market Research Agent</h3>
+                      <span class="text-xs text-slate-400 font-mono">AGT-MKT-04</span>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">Listening</span>
+                </div>
+                <div class="pt-1 flex flex-col gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Live Stream Ingestion</span>
+                  <div class="flex items-center justify-between text-xs font-semibold p-2.5 rounded-xl bg-slate-50 border border-slate-200/60">
+                    <span class="text-slate-600">Ingestion Rate</span>
+                    <span class="text-slate-900 font-mono font-bold" id="live-stream-rate">14.2 evt/s</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 flex items-center justify-between text-xs text-slate-500 font-medium bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/60">
+                <span>RSS &amp; SEC Feeds</span>
+                <span class="font-bold text-slate-800">WebSocket TLS 1.3</span>
+              </div>
+            </div>
+
+            <!-- Agent 4: Risk & Compliance -->
+            <div class="card-elevated p-6 flex flex-col justify-between">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-800">
+                      <span class="material-symbols-outlined text-[20px]">shield</span>
+                    </div>
+                    <div>
+                      <h3 class="text-sm font-bold text-slate-900">Risk &amp; Compliance</h3>
+                      <span class="text-xs text-slate-400 font-mono">AGT-RSK-11</span>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">Active</span>
+                </div>
+                <div class="pt-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Covenant Watchdog</span>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Monitoring runway velocity &amp; liquidity covenants against Series-A term sheets.
+                  </p>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 flex items-center justify-between text-xs text-slate-500 font-medium bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/60">
+                <span class="flex items-center gap-1.5 text-emerald-700 font-bold"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>0 Breaches</span>
+                <span>Tripwires: 0</span>
+              </div>
+            </div>
+
+            <!-- Agent 5: Strategy Analyst -->
+            <div class="card-elevated p-6 flex flex-col justify-between">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-800">
+                      <span class="material-symbols-outlined text-[20px]">insights</span>
+                    </div>
+                    <div>
+                      <h3 class="text-sm font-bold text-slate-900">Strategy Analyst</h3>
+                      <span class="text-xs text-slate-400 font-mono">AGT-STR-07</span>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">Idle</span>
+                </div>
+                <div class="pt-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Heuristic Engine</span>
+                  <div class="flex items-center justify-between text-xs font-semibold p-2.5 rounded-xl bg-slate-50 border border-slate-200/60 mt-1">
+                    <span class="text-slate-600">Model Class</span>
+                    <span class="font-mono text-slate-900 font-bold">Monte Carlo N=10k</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 flex items-center justify-between text-xs text-slate-500 font-medium bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/60">
+                <span>Last Simulation</span>
+                <span class="font-bold text-slate-800">22 min ago</span>
+              </div>
+            </div>
+
+            <!-- Agent 6: Report Analyst Agent -->
+            <div class="card-elevated p-6 flex flex-col justify-between">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-800">
+                      <span class="material-symbols-outlined text-[20px]">article</span>
+                    </div>
+                    <div>
+                      <h3 class="text-sm font-bold text-slate-900">Report Analyst Agent</h3>
+                      <span class="text-xs text-slate-400 font-mono">AGT-REP-18</span>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">Queued</span>
+                </div>
+                <div class="pt-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Scheduled Pipeline</span>
+                  <p class="text-xs text-slate-800 font-semibold bg-slate-50 p-2.5 rounded-xl border border-slate-200/60 mt-1 leading-snug">
+                    Friday L.P. Digest compiling • Awaiting final snapshot
+                  </p>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 flex items-center justify-between text-xs text-slate-500 font-medium bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/60">
+                <span>Cron Target</span>
+                <span class="font-bold text-slate-800">18:00:00 UTC</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Approval Queue Items Stack -->
+        <section class="flex flex-col gap-5 mb-10">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Recommendation &amp; Intervention Approval Queue</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Authenticated human sign-off triggers automated execution via sandboxed webhooks</p>
+            </div>
+          </div>
+
+          <!-- Queue Item 1 -->
+          <div class="card-elevated p-8 flex flex-col gap-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class="px-3 py-0.5 rounded-full bg-rose-50 text-rose-700 text-xs font-bold border border-rose-200">High Priority</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-medium font-mono">Ref: REC-2026-8841</span>
+                  <span class="text-xs text-slate-400">Initiated by AGT-FIN-09</span>
+                </div>
+                <h3 class="text-xl font-extrabold text-slate-900">
+                  Approve Runway Extension Plan for NovaByte Technologies (Scenario A)
+                </h3>
+              </div>
+              <span class="text-xs text-slate-500 font-semibold">Origin: Dynamic Cash-Flow Horizon Run</span>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 flex flex-col gap-1.5 border border-slate-200/80">
+              <div class="flex items-center gap-2 text-xs font-bold text-slate-900">
+                <span class="material-symbols-outlined text-indigo-600 text-[18px]">tune</span>
+                <span>Proposed Operational Intervention</span>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed font-medium">
+                Freeze non-essential marketing experiments (<span class="font-bold text-slate-900">$48,000/mo</span>) and commit to reserved cloud compute tiers. Net reduction in monthly burn: <span class="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">$48,000/mo</span>.
+              </p>
+            </div>
+
+            <!-- Impact Scorecard Bento Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Calculated Impact</span>
+                <div class="my-2">
+                  <div class="text-3xl font-extrabold text-slate-900 tabular-nums">+1.43 Mo</div>
+                  <p class="text-xs text-slate-500 font-medium">$192,000 conserved capital</p>
+                </div>
+                <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-indigo-600 h-full rounded-full" style="width: 78%;"></div>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Urgency &amp; Confidence</span>
+                <div class="my-2">
+                  <div class="text-3xl font-extrabold text-slate-900 tabular-nums">14 Days</div>
+                  <p class="text-xs text-slate-500 font-medium">94% Bayesian evidence confidence</p>
+                </div>
+                <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-slate-900 h-full rounded-full" style="width: 94%;"></div>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Downside Risk Exposure</span>
+                <div class="my-2">
+                  <div class="text-3xl font-extrabold text-slate-900 tabular-nums">-3%</div>
+                  <p class="text-xs text-slate-500 font-medium">Lead volume delta (Acceptable)</p>
+                </div>
+                <span class="text-xs font-bold text-emerald-700 flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px]">check_circle</span>
+                  Defends 6-Month covenant boundary
+                </span>
+              </div>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <div class="flex items-center gap-2 text-xs text-slate-500 font-medium">
+                <span class="material-symbols-outlined text-[18px]">fingerprint</span>
+                <span>Requires Multi-Sig partner authorization</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <button class="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors" type="button">
+                  Reject with Reason
+                </button>
+                <button class="btn-webhook-action flex items-center gap-2 px-6 py-2.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-sm active:scale-[0.98] transition-all" type="button">
+                  <span class="material-symbols-outlined text-[18px]">verified_user</span>
+                  <span>Approve &amp; Dispatch Webhook</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Live Audit Trail Table -->
+        <section class="flex flex-col gap-4 mb-8">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Live Audit Trail &amp; Cryptographic Provenance</h2>
+              <p class="text-xs text-slate-500">Immutable ledger logs for all AI executions and human overrides</p>
+            </div>
+            <button onclick="exportVerificationHash()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-bold shadow-sm hover:bg-slate-50 transition-all" type="button">
+              <span class="material-symbols-outlined text-[18px]">download</span>
+              <span>Export Verification Hash</span>
+            </button>
+          </div>
+
+          <div class="card-elevated overflow-hidden">
+            <table class="w-full text-left text-xs font-medium">
+              <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider border-b border-slate-200">
+                <tr>
+                  <th class="px-6 py-4">Timestamp (UTC)</th>
+                  <th class="px-6 py-4">User Signatory</th>
+                  <th class="px-6 py-4">Decision Type</th>
+                  <th class="px-6 py-4">Snapshot SHA-256</th>
+                  <th class="px-6 py-4">Idempotency Key</th>
+                  <th class="px-6 py-4 text-right">Execution Delta</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-800">
+                <tr class="hover:bg-slate-50/60 transition-colors">
+                  <td class="px-6 py-4 font-mono text-slate-500">14:12:09.112</td>
+                  <td class="px-6 py-4">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-6 h-6 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px] font-bold">AS</span>
+                      <span class="font-bold text-slate-900">Autonomous SuperAdmin</span>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">
+                    <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 font-bold text-[11px]">Override Trigger</span>
+                  </td>
+                  <td class="px-6 py-4 font-mono text-slate-500 text-[11px]">8f3b...99e1</td>
+                  <td class="px-6 py-4 font-mono text-slate-500 text-[11px]">idemp_9921_bf10</td>
+                  <td class="px-6 py-4 text-right text-emerald-600 font-mono font-bold">+0.04s</td>
+                </tr>
+                <tr class="hover:bg-slate-50/60 transition-colors bg-slate-50/30">
+                  <td class="px-6 py-4 font-mono text-slate-500">13:58:44.890</td>
+                  <td class="px-6 py-4">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[10px] font-bold">VP</span>
+                      <span class="font-bold text-slate-900">Venture Partner Signer</span>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">
+                    <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold text-[11px]">Approved Run</span>
+                  </td>
+                  <td class="px-6 py-4 font-mono text-slate-500 text-[11px]">4c1a...68b0</td>
+                  <td class="px-6 py-4 font-mono text-slate-500 text-[11px]">idemp_8834_fa99</td>
+                  <td class="px-6 py-4 text-right text-emerald-600 font-mono font-bold">+0.12s</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- VIEW 4: OBSERVABILITY & DATA HEALTH (Section 17.18)     -->
+      <!-- ======================================================== -->
+      <section id="view-observability" class="view-panel hidden flex-col w-full relative">
+        <div class="flex flex-col gap-1.5 mb-8">
+          <h1 class="text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight">Observability &amp; Data Health</h1>
+          <p class="text-sm text-slate-600 max-w-2xl leading-relaxed">
+            Real-time infrastructure telemetry, task queues, scheduler state, and database partition integrity.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+          <div class="card-elevated p-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">PostgreSQL 16 Partition</span>
+            <div class="text-3xl font-extrabold text-slate-900 mt-2">15 / 15</div>
+            <span class="text-emerald-700 font-bold text-xs flex items-center gap-1.5 mt-2">
+              <span class="material-symbols-outlined text-[16px]">check_circle</span>
+              All Tables Nominal
+            </span>
+          </div>
+
+          <div class="card-elevated p-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Redis Task Broker</span>
+            <div class="text-3xl font-extrabold text-slate-900 mt-2">Port 6379</div>
+            <span class="text-emerald-700 font-bold text-xs flex items-center gap-1.5 mt-2">
+              <span class="material-symbols-outlined text-[16px]">bolt</span>
+              Queue Latency &lt; 2ms
+            </span>
+          </div>
+
+          <div class="card-elevated p-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">In-Process Scheduler</span>
+            <div class="text-3xl font-extrabold text-slate-900 mt-2">Active</div>
+            <span class="text-indigo-600 font-bold text-xs flex items-center gap-1.5 mt-2">
+              <span class="material-symbols-outlined text-[16px]">schedule</span>
+              Asia/Kolkata (IST)
+            </span>
+          </div>
+
+          <div class="card-elevated p-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">AI Fallback Engine</span>
+            <div class="text-3xl font-extrabold text-slate-900 mt-2">Zero-Drift</div>
+            <span class="text-emerald-700 font-bold text-xs flex items-center gap-1.5 mt-2">
+              <span class="material-symbols-outlined text-[16px]">shield</span>
+              Deterministic Active
+            </span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Application Controller -->
+  <script src="/src/app.js"></script>
+</body>
+</html>
