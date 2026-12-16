@@ -7,6 +7,10 @@
 <div align="center">
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/MRMANASRAKHOLIA/venturepulse-ai)
+[![GitHub Stars](https://img.shields.io/github/stars/MRMANASRAKHOLIA/venturepulse-ai?style=flat&color=00e5a3)](https://github.com/MRMANASRAKHOLIA/venturepulse-ai/stargazers)
+[![Last Commit](https://img.shields.io/github/last-commit/MRMANASRAKHOLIA/venturepulse-ai?color=38bdf8)](https://github.com/MRMANASRAKHOLIA/venturepulse-ai/commits/main)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-AsyncPG-4169e1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 
 </div>
 
@@ -94,7 +98,10 @@ On startup the app creates the DB schema, seeds demo data, and starts the backgr
 pytest
 ```
 
-## API Overview (`/api/v1`)
+<details>
+<summary><b>🔌 API Overview &amp; Environment Variables</b></summary>
+
+### API Overview (`/api/v1`)
 
 | Area | Key endpoints |
 |------|---------------|
@@ -104,7 +111,7 @@ pytest
 | Reports | `GET /reports`, `POST /reports/generate` |
 | Workspaces | workspace CRUD under `/workspaces` |
 
-## Environment Variables
+### Environment Variables
 
 | Variable | Description |
 |----------|-------------|
@@ -118,6 +125,18 @@ pytest
 
 > ⚠️ `backend/.env` is git-ignored. Never commit real secrets.
 
+</details>
+
 ## License
 
 All rights reserved.
+
+---
+
+## Star History
+
+<div align="center">
+  <a href="https://star-history.com/#MRMANASRAKHOLIA/venturepulse-ai&Date">
+    <img src="https://api.star-history.com/svg?repos=MRMANASRAKHOLIA/venturepulse-ai&type=Date" alt="Star History Chart" width="100%" />
+  </a>
+</div>
