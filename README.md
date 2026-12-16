@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="./docs/assets/hero.svg" alt="VenturePulse AI" width="100%" />
+</div>
+
 # VenturePulse AI
 
 **Autonomous Intelligence & Business Analytics Platform.**
